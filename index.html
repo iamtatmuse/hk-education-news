@@ -267,24 +267,52 @@ function fetchWithTimeout(url, ms){
     .then(function(r){ if(timer) clearTimeout(timer); if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
     .catch(function(e){ if(timer) clearTimeout(timer); throw e; });
 }
+function parseRss2Json(text, forcedCat){
+  var data = JSON.parse(text);
+  if (!data || !data.items || !data.items.length) throw new Error("empty rss2json");
+  return data.items.map(function(it){
+    var title = (it.title || "").trim();
+    var source = (it.author || "").trim();
+    var desc = stripHTML(it.description || it.content || "");
+    var dateObj = it.pubDate ? new Date(it.pubDate.replace(" ", "T") + "Z") : new Date();
+    if (source && title.slice(-(source.length+3)) === " - " + source) title = title.slice(0, -(source.length+3)).trim();
+    if (!source) {
+      var m = title.match(/^(.*) - ([^-]{2,30})$/);
+      if (m) { title = m[1].trim(); source = m[2].trim(); }
+    }
+    if (desc.length > 240) desc = desc.slice(0,240).trim() + "…";
+    if (!desc || desc === title) desc = "撳標題前往來源網站閱讀全文。";
+    return {cat: forcedCat || (isSEN(title+" "+desc) ? "sen" : "general"),
+      date: fmtDate(dateObj), time: dateObj.getTime(), source: source || "新聞來源",
+      title: title, summary: desc, url: it.link || it.guid || ""};
+  }).filter(function(n){ return n.title && n.url; });
+}
 function fetchFeed(query, forcedCat){
   var rss = "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=zh-HK&gl=HK&ceid=HK:zh-Hant";
-  var proxies = [
-    "https://api.allorigins.win/raw?url=" + encodeURIComponent(rss),
-    "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(rss),
-    "https://corsproxy.io/?url=" + encodeURIComponent(rss)
+  var strategies = [
+    {url:"https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss), parse:parseRss2Json},
+    {url:"https://api.allorigins.win/raw?url=" + encodeURIComponent(rss), parse:parseRSS},
+    {url:"https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(rss), parse:parseRSS},
+    {url:"https://corsproxy.io/?url=" + encodeURIComponent(rss), parse:parseRSS}
   ];
   var attempt = function(i){
-    if (i >= proxies.length) return Promise.reject(new Error("all proxies failed"));
-    return fetchWithTimeout(proxies[i], 12000)
+    if (i >= strategies.length) return Promise.reject(new Error("all proxies failed"));
+    return fetchWithTimeout(strategies[i].url, 10000)
       .then(function(text){
-        var parsed = parseRSS(text, forcedCat);
+        var parsed = strategies[i].parse(text, forcedCat);
         if (!parsed.length) throw new Error("empty feed");
         return parsed;
       })
       .catch(function(){ return attempt(i+1); });
   };
   return attempt(0);
+}
+function fetchSyncedNews(){
+  return fetchWithTimeout("news.json?t=" + Date.now(), 10000).then(function(text){
+    var data = JSON.parse(text);
+    if (!data || !data.items || data.items.length < 3) throw new Error("no synced news");
+    return data;
+  });
 }
 var liveLoading = false;
 function fetchLiveNews(){
@@ -324,10 +352,18 @@ function fetchLiveNews(){
       note.textContent = "已即時更新至 " + fmtTime(now) + " HKT，特殊教育新聞排最前。新聞來源聚合或會有數分鐘延遲，詳情以原文為準。";
     })
     .catch(function(){
-      NEWS = FALLBACK_NEWS.slice();
-      renderNews();
-      updated.textContent = "即時更新失敗，顯示快照";
-      note.textContent = "暫時連接唔到即時新聞來源，而家顯示最近一期快照。請檢查網絡後撳「立即更新」再試。";
+      return fetchSyncedNews().then(function(data){
+        NEWS = data.items;
+        renderNews();
+        var gen = data.generated_at ? new Date(data.generated_at) : new Date();
+        updated.textContent = "已更新至 " + fmtTime(gen) + " HKT";
+        note.textContent = "已載入最新同步新聞（" + fmtTime(gen) + " HKT 更新，每 15 分鐘自動同步），特殊教育新聞排最前。";
+      }).catch(function(){
+        NEWS = FALLBACK_NEWS.slice();
+        renderNews();
+        updated.textContent = "即時更新失敗，顯示快照";
+        note.textContent = "暫時連接唔到即時新聞來源，而家顯示最近一期快照。請檢查網絡後撳「立即更新」再試。";
+      });
     })
     .finally(function(){
       liveLoading = false;

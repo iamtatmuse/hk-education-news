@@ -74,20 +74,21 @@ footer{margin-top:30px;color:var(--muted);font-size:.88rem;border-top:1px solid 
 <body>
 <main class="wrap">
   <header class="masthead">
-    <div class="date-line"><span>2026年12月23日（星期三）</span><span>資料截至 2026-12-23 08:42 HKT</span></div>
+    <div class="date-line"><span id="todayLine">香港教育新聞</span><span id="updatedLine">正在即時更新…</span></div>
     <h1>香港教育新聞</h1>
-    <p class="lede">綜合近日香港教育報道，按你的排序：<strong>特殊教育相關先行</strong>，其他教育新聞緊接其後。撳標題或「閱讀原文」可前往來源網站。</p>
+    <p class="lede">每次開啟本頁都會即時抓取最新香港教育報道，按你的排序：<strong>特殊教育相關先行</strong>，其他教育新聞緊接其後。撳標題或「閱讀原文」可前往來源網站。</p>
     <div class="actions">
-      <button class="btn btn-download" id="downloadBtn" type="button">⬇ 下載 HTML 檔</button>
-      <button class="btn btn-ghost" id="copyBtn" type="button">複製本期標題清單</button>
+      <button class="btn btn-download" id="refreshBtn" type="button">↻ 立即更新</button>
+      <button class="btn btn-ghost" id="downloadBtn" type="button">⬇ 下載 HTML 檔</button>
+      <button class="btn btn-ghost" id="copyBtn" type="button">複製標題清單</button>
     </div>
-    <p class="note" id="actionNote">下載的是 2026年12月23日本期快照的單一 HTML 檔，不會自行按日更新；儲存到 Android 手機後可用瀏覽器離線開啟閱讀，原文連結仍需上網。需要新一期時，回到 Muse 要求重新整理即可。</p>
+    <p class="note" id="actionNote">正在連接新聞來源，即時更新中…如網絡或新聞來源暫時無法連接，會自動顯示最近一期快照。</p>
   </header>
 
   <div class="stats" aria-label="本頁統計">
     <div class="stat sen"><b id="senCount">6</b><span>特殊教育</span></div>
     <div class="stat"><b id="genCount">6</b><span>其他教育</span></div>
-    <div class="stat"><b>12</b><span>合共報道</span></div>
+    <div class="stat"><b id="totalCount">12</b><span>合共報道</span></div>
   </div>
 
   <div class="toolbar">
@@ -114,19 +115,19 @@ footer{margin-top:30px;color:var(--muted);font-size:.88rem;border-top:1px solid 
   <aside class="howto">
     <h2>放到 Android 手機主畫面</h2>
     <ol>
-      <li>先撳上方「下載 HTML 檔」，把檔案儲存到手機的「下載」資料夾。</li>
-      <li>用 Chrome 或手機瀏覽器開啟該 HTML 檔，即可離線閱讀本頁內容。</li>
-      <li>如想像 app 一樣放在主畫面：在 Muse 內長按「香港教育新聞」→ 揀「新增捷徑」或「新增小工具」，再按 Android 提示確認。</li>
+      <li>用 Chrome 開啟本網站連結。</li>
+      <li>撳右上角「⋯」→「加到主畫面」，再按提示確認。</li>
+      <li>之後在手機桌面撳圖示開啟，每次都會即時抓取最新新聞。</li>
     </ol>
   </aside>
 
   <footer>
-    <p>本頁為 2026年12月23日的綜合快照，摘要根據各來源公開報道整理，詳情以原文為準。新聞會隨時間更新；如需最新一期，請回到 Muse 要求重新整理。</p>
+    <p>本頁每次開啟都會即時抓取公開新聞來源，特殊教育相關先行，其他教育新聞緊接其後。標題、摘要及時間以來源網站為準；如即時抓取失敗，會顯示最近一期快照。</p>
   </footer>
 </main>
 
 <script>
-var NEWS = [
+var FALLBACK_NEWS = [
   {cat:"sen", featured:true, date:"2026-12-19", source:"on.cc 東網", title:"中小學 SEN 生破 7 萬人　教師資源受限陷困局", summary:"政府數據顯示，2025/26 學年公營普通中小學 SEN 學生突破 7.1 萬人，6 年間急增 26.7%。學者指出約 44.3 億元額外支援偏重課後服務，日常課堂教師仍受班額、備課時間與教學進度限制；有校長倡議評核彈性調適，讓 SEN 學生以其他方式替代考試。", url:"https://hk.on.cc/hk/bkn/cnt/news/20261219/bkn-20261219184539856-1219_00822_001.html?refer=hn2"},
   {cat:"sen", date:"2026-12-22", source:"京海傳媒", title:"「樹」脈相連教育計劃走進逾 30 間學校　培訓專注力失調及過度活躍症人士任護樹大使", summary:"計劃培訓專注力失調及過度活躍症人士成為樹木保育大使，一年來走進全港逾 30 間中小學推行保育教育，並與 VTC 展亮技能發展中心及匡智屯門晨輝學校合作，讓 SEN 學員由參加者變成向別人傳授所學的導師。", url:"https://www.jinghaimedia.com/archives/73576"},
   {cat:"sen", date:"2026-12-16", source:"香港傷健協會", title:"資訊科技助理員培訓及實習課程　助 SEN 青年踏出就業第一步", summary:"教大賽馬會特教青年學苑、香港電腦教育學會與香港傷健協會合辦課程，提供 10 節資訊科技培訓及 4 星期校園實習。過去兩屆 30 名學員中 23 人完成實習、4 人成功就業，成果分享會探討跨界協作創造共融就業機會。", url:"https://hkphab.org.hk/archives/15946"},
@@ -142,7 +143,8 @@ var NEWS = [
   {cat:"general", date:"2026-12-21", source:"教育局", title:"教育局公布匯流升級計劃詳情　強調「質素遠重於數量」，擇優而取", summary:"教育局副秘書長李碧茜撰文交代計劃：容許跨資助模式併校、靈活運用校舍、保留津貼餘款及 3 年過渡期穩定師資。首階段開放予公帑資助小學，中學階段將適時公布；審批會精挑細選具持續發展潛力的計劃。", url:"https://www.edb.gov.hk/sc/about-edb/press/insiderperspective/insiderperspective20261221.html"}
 ];
 
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var NEWS = FALLBACK_NEWS.slice();
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function cardHTML(item){
   var badge = item.cat==="sen" ? '<span class="badge badge-sen">特殊教育</span>' : '<span class="badge badge-gen">其他教育</span>';
   return '<article class="card'+(item.featured?" featured":"")+'" data-cat="'+item.cat+'" data-text="'+esc((item.title+" "+item.summary+" "+item.source).toLowerCase())+'">'
@@ -151,8 +153,16 @@ function cardHTML(item){
     + '<p>'+esc(item.summary)+'</p>'
     + '<a class="read" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">閱讀原文 →</a></article>';
 }
-document.getElementById("senList").innerHTML = NEWS.filter(function(n){return n.cat==="sen";}).map(cardHTML).join("");
-document.getElementById("generalList").innerHTML = NEWS.filter(function(n){return n.cat==="general";}).map(cardHTML).join("");
+function renderNews(){
+  var sen = NEWS.filter(function(n){return n.cat==="sen";});
+  var gen = NEWS.filter(function(n){return n.cat==="general";});
+  document.getElementById("senList").innerHTML = sen.map(cardHTML).join("");
+  document.getElementById("generalList").innerHTML = gen.map(cardHTML).join("");
+  document.getElementById("senCount").textContent = sen.length;
+  document.getElementById("genCount").textContent = gen.length;
+  document.getElementById("totalCount").textContent = sen.length + gen.length;
+  if (typeof currentFilter !== "undefined") applyFilter();
+}
 
 var currentFilter = "all";
 function applyFilter(){
@@ -180,6 +190,7 @@ for (var t=0;t<tabs.length;t++){
   });
 }
 document.getElementById("searchInput").addEventListener("input", applyFilter);
+renderNews();
 
 document.getElementById("downloadBtn").addEventListener("click", function(){
   var html = "<!doctype html>\n" + document.documentElement.outerHTML;
@@ -187,16 +198,16 @@ document.getElementById("downloadBtn").addEventListener("click", function(){
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
   a.href = url;
-  a.download = "香港教育新聞-2026-12-23.html";
+  a.download = "香港教育新聞-" + new Date().toISOString().slice(0,10) + ".html";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-  document.getElementById("actionNote").textContent = "已開始下載「香港教育新聞-2026-12-23.html」。儲存後可用手機瀏覽器開啟，離線閱讀本頁內容。";
+  document.getElementById("actionNote").textContent = "已開始下載 HTML 檔。儲存後用手機瀏覽器開啟，如有網絡會即時更新；離線時會顯示快照。";
 });
 
 document.getElementById("copyBtn").addEventListener("click", function(){
-  var lines = ["香港教育新聞（2026年12月23日）", "", "【特殊教育先行】"];
+  var lines = ["香港教育新聞（" + new Date().toLocaleDateString("zh-HK") + "）", "", "【特殊教育先行】"];
   NEWS.filter(function(n){return n.cat==="sen";}).forEach(function(n,i){ lines.push((i+1)+". "+n.title+"（"+n.source+" "+n.date+"）\n"+n.url); });
   lines.push("", "【其他教育新聞】");
   NEWS.filter(function(n){return n.cat==="general";}).forEach(function(n,i){ lines.push((i+1)+". "+n.title+"（"+n.source+" "+n.date+"）\n"+n.url); });
@@ -208,6 +219,126 @@ document.getElementById("copyBtn").addEventListener("click", function(){
   } else {
     note.textContent = "此瀏覽器不支援一鍵複製，請改用下載 HTML 檔保存。";
   }
+});
+/* ===== 即時更新：每次開啟頁面抓取最新新聞 ===== */
+var SEN_KEYWORDS = ["特殊教育","SEN","融合教育","特殊學習","讀寫障礙","自閉症","過度活躍","專注力不足","言語障礙","智障","肢體傷殘","視障","聽障","學前康復","特殊學校","共融"];
+function stripHTML(html){
+  var d = document.createElement("div");
+  d.innerHTML = html || "";
+  return (d.textContent || d.innerText || "").replace(/\s+/g," ").trim();
+}
+function fmtDate(d){
+  try { return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Hong_Kong",year:"numeric",month:"2-digit",day:"2-digit"}).format(d); }
+  catch(e){ return d.toISOString().slice(0,10); }
+}
+function fmtTime(d){
+  try { return new Intl.DateTimeFormat("zh-HK",{timeZone:"Asia/Hong_Kong",hour:"2-digit",minute:"2-digit",hour12:false}).format(d); }
+  catch(e){ return ""; }
+}
+function isSEN(text){
+  for (var i=0;i<SEN_KEYWORDS.length;i++) if (text.indexOf(SEN_KEYWORDS[i]) !== -1) return true;
+  return false;
+}
+function parseRSS(xmlText, forcedCat){
+  var doc = new DOMParser().parseFromString(xmlText, "text/xml");
+  var items = doc.querySelectorAll("item");
+  var out = [];
+  items.forEach(function(it){
+    function txt(tag){ var el = it.querySelector(tag); return el ? (el.textContent||"").trim() : ""; }
+    var title = txt("title");
+    var link = txt("link");
+    var source = txt("source");
+    var desc = stripHTML(txt("description"));
+    var pub = txt("pubDate");
+    var dateObj = pub ? new Date(pub) : new Date();
+    if (!title || !link) return;
+    if (source && title.slice(-(source.length+3)) === " - " + source) title = title.slice(0, -(source.length+3)).trim();
+    if (desc.length > 240) desc = desc.slice(0,240).trim() + "…";
+    if (!desc || desc === title) desc = "撳標題前往來源網站閱讀全文。";
+    var cat = forcedCat || (isSEN(title+" "+desc) ? "sen" : "general");
+    out.push({cat:cat, date:fmtDate(dateObj), time:dateObj.getTime(), source:source||"新聞來源", title:title, summary:desc, url:link});
+  });
+  return out;
+}
+function fetchWithTimeout(url, ms){
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms) : null;
+  return fetch(url, ctrl ? {signal:ctrl.signal, cache:"no-store"} : {cache:"no-store"})
+    .then(function(r){ if(timer) clearTimeout(timer); if(!r.ok) throw new Error("HTTP "+r.status); return r.text(); })
+    .catch(function(e){ if(timer) clearTimeout(timer); throw e; });
+}
+function fetchFeed(query, forcedCat){
+  var rss = "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=zh-HK&gl=HK&ceid=HK:zh-Hant";
+  var proxies = [
+    "https://api.allorigins.win/raw?url=" + encodeURIComponent(rss),
+    "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(rss),
+    "https://corsproxy.io/?url=" + encodeURIComponent(rss)
+  ];
+  var attempt = function(i){
+    if (i >= proxies.length) return Promise.reject(new Error("all proxies failed"));
+    return fetchWithTimeout(proxies[i], 12000)
+      .then(function(text){
+        var parsed = parseRSS(text, forcedCat);
+        if (!parsed.length) throw new Error("empty feed");
+        return parsed;
+      })
+      .catch(function(){ return attempt(i+1); });
+  };
+  return attempt(0);
+}
+var liveLoading = false;
+function fetchLiveNews(){
+  if (liveLoading) return;
+  liveLoading = true;
+  var note = document.getElementById("actionNote");
+  var updated = document.getElementById("updatedLine");
+  var btn = document.getElementById("refreshBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "↻ 更新中…"; }
+  note.textContent = "正在連接新聞來源，即時更新中…";
+  updated.textContent = "正在即時更新…";
+  var senQuery = "香港 (特殊教育 OR 融合教育 OR SEN 學生 OR 特殊學校) when:14d";
+  var genQuery = "香港 (教育局 OR 學校 OR 學生 OR 幼稚園 OR 大學) 教育 when:3d";
+  Promise.allSettled([fetchFeed(senQuery,"sen"), fetchFeed(genQuery,null)])
+    .then(function(results){
+      var all = [];
+      results.forEach(function(r){ if (r.status === "fulfilled") all = all.concat(r.value); });
+      if (all.length < 3) throw new Error("not enough live items");
+      var seen = {}, deduped = [];
+      all.sort(function(a,b){ return b.time - a.time; });
+      all.forEach(function(n){
+        var key = n.title.replace(/\s+/g,"").toLowerCase();
+        if (seen[key]) return;
+        seen[key] = true;
+        deduped.push(n);
+      });
+      var sen = deduped.filter(function(n){return n.cat==="sen";}).slice(0,12);
+      var gen = deduped.filter(function(n){return n.cat==="general";}).slice(0,12);
+      if (!sen.length || !gen.length) throw new Error("missing category");
+      sen[0].featured = true;
+      NEWS = sen.concat(gen);
+      renderNews();
+      var now = new Date();
+      document.getElementById("todayLine").textContent =
+        new Intl.DateTimeFormat("zh-HK",{timeZone:"Asia/Hong_Kong",year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);
+      updated.textContent = "即時更新完成 " + fmtTime(now) + " HKT";
+      note.textContent = "已即時更新至 " + fmtTime(now) + " HKT，特殊教育新聞排最前。新聞來源聚合或會有數分鐘延遲，詳情以原文為準。";
+    })
+    .catch(function(){
+      NEWS = FALLBACK_NEWS.slice();
+      renderNews();
+      updated.textContent = "即時更新失敗，顯示快照";
+      note.textContent = "暫時連接唔到即時新聞來源，而家顯示最近一期快照。請檢查網絡後撳「立即更新」再試。";
+    })
+    .finally(function(){
+      liveLoading = false;
+      if (btn) { btn.disabled = false; btn.textContent = "↻ 立即更新"; }
+    });
+}
+document.getElementById("refreshBtn").addEventListener("click", fetchLiveNews);
+fetchLiveNews();
+setInterval(fetchLiveNews, 15 * 60 * 1000);
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden) fetchLiveNews();
 });
 </script>
 </body>

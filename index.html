@@ -356,33 +356,32 @@ function fetchLiveNews(){
   updated.textContent = "正在即時更新…";
   document.getElementById("todayLine").textContent =
     new Intl.DateTimeFormat("zh-HK",{timeZone:"Asia/Hong_Kong",year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(new Date());
-  var senQuery = "香港 (特殊教育 OR 融合教育 OR SEN 學生 OR 特殊學校) when:14d";
-  var genQuery = "香港 (教育局 OR 學校 OR 學生 OR 幼稚園 OR 大學) 教育 when:3d";
-  Promise.allSettled([fetchFeed(senQuery,"sen"), fetchFeed(genQuery,null), fetchSyncedNews()])
+  var senQueries = ["香港特殊教育","香港融合教育","香港 SEN 學生","香港特殊學校"];
+  var genQueries = ["香港教育局","香港學校教育","香港學生教育"];
+  var jobs = senQueries.map(function(q){ return fetchFeed(q,"sen"); })
+    .concat(genQueries.map(function(q){ return fetchFeed(q,null); }));
+  jobs.push(fetchSyncedNews());
+  Promise.allSettled(jobs)
     .then(function(results){
       var all = [];
-      [results[0], results[1]].forEach(function(r){ if (r.status === "fulfilled") all = all.concat(r.value); });
-      var syncedSummaries = {};
-      if (results[2].status === "fulfilled") {
-        results[2].value.items.forEach(function(n){
-          var s = displaySummary(n);
-          if (s.indexOf("摘要暫缺") !== 0) syncedSummaries[n.title.replace(/\s+/g,"").toLowerCase()] = s;
-        });
-      }
-      all.forEach(function(n){
-        var key = n.title.replace(/\s+/g,"").toLowerCase();
-        if (syncedSummaries[key]) n.summary = syncedSummaries[key];
-        else n.summary = displaySummary(n);
-      });
+      results.slice(0,-1).forEach(function(r){ if (r.status === "fulfilled") all = all.concat(r.value); });
+      var synced = results[results.length-1];
+      if (synced.status === "fulfilled") all = all.concat(synced.value.items);
+      all.forEach(function(n){ n.summary = displaySummary(n); });
       if (all.length < 3) throw new Error("not enough live items");
       var seen = {}, deduped = [];
-      all.sort(function(a,b){ return b.time - a.time; });
+      all.sort(function(a,b){
+        var aReal = a.summary.indexOf("摘要暫缺") !== 0 ? 1 : 0;
+        var bReal = b.summary.indexOf("摘要暫缺") !== 0 ? 1 : 0;
+        return (bReal - aReal) || ((b.time||0) - (a.time||0));
+      });
       all.forEach(function(n){
         var key = n.title.replace(/\s+/g,"").toLowerCase();
         if (seen[key]) return;
         seen[key] = true;
         deduped.push(n);
       });
+      deduped.sort(function(a,b){ return (b.time||0) - (a.time||0); });
       var sen = deduped.filter(function(n){return n.cat==="sen";}).slice(0,12);
       var gen = deduped.filter(function(n){return n.cat==="general";}).slice(0,12);
       if (!sen.length || !gen.length) throw new Error("missing category");

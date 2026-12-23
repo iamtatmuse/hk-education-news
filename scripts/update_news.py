@@ -94,22 +94,49 @@ def extract_summary(item):
 
 
 def fetch_feed(query, forced_cat):
-    rss = (
-        "https://news.google.com/rss/search?q="
-        + urllib.parse.quote(query)
-        + "&hl=zh-HK&gl=HK&ceid=HK:zh-Hant"
-    )
-    req = urllib.request.Request(rss, headers={"User-Agent": "Mozilla/5.0 hk-education-news"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        xml_text = resp.read().decode("utf-8", "replace")
-    root = ET.fromstring(xml_text)
+    # Bing News RSS provides real description snippets; Google News is fallback.
+    plain_query = re.sub(r"\s*when:\S+", "", query).replace("(", "").replace(")", "")
+    urls = [
+        "https://www.bing.com/news/search?q=" + urllib.parse.quote(plain_query)
+        + "&format=rss&cc=HK&setlang=zh-HK",
+        "https://news.google.com/rss/search?q=" + urllib.parse.quote(query)
+        + "&hl=zh-HK&gl=HK&ceid=HK:zh-Hant",
+    ]
+    root = None
+    last_exc = None
+    for rss in urls:
+        try:
+            req = urllib.request.Request(
+                rss, headers={"User-Agent": "Mozilla/5.0 hk-education-news",
+                              "Accept-Language": "zh-HK,zh;q=0.9"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                xml_text = resp.read().decode("utf-8", "replace")
+            candidate = ET.fromstring(xml_text)
+            if list(candidate.iter("item")):
+                root = candidate
+                break
+        except Exception as exc:
+            last_exc = exc
+    if root is None:
+        raise last_exc or RuntimeError("no feed items")
     items = []
     for it in root.iter("item"):
         def txt(tag):
             el = it.find(tag)
+            if el is None:
+                for child in it:
+                    if child.tag.rsplit("}", 1)[-1].lower() == tag.lower():
+                        el = child
+                        break
             return (el.text or "").strip() if el is not None and el.text else ""
 
-        title, link, source = txt("title"), txt("link"), txt("source")
+        title, link = txt("title"), txt("link")
+        source = txt("source") or txt("Source")
+        # Unwrap Bing redirect links to the publisher URL.
+        parsed = urllib.parse.urlparse(link)
+        qs = urllib.parse.parse_qs(parsed.query)
+        if qs.get("url"):
+            link = qs["url"][0]
         desc = strip_html(txt("description"))
         if not title or not link:
             continue

@@ -258,9 +258,21 @@ function parseRSS(xmlText, forcedCat){
   var items = doc.querySelectorAll("item");
   var out = [];
   items.forEach(function(it){
-    function txt(tag){ var el = it.querySelector(tag); return el ? (el.textContent||"").trim() : ""; }
+    function txt(tag){
+      var el = it.querySelector(tag);
+      if (!el) {
+        for (var i=0;i<it.children.length;i++) {
+          if ((it.children[i].localName||"").toLowerCase() === tag.toLowerCase()) { el = it.children[i]; break; }
+        }
+      }
+      return el ? (el.textContent||"").trim() : "";
+    }
     var title = txt("title");
     var link = txt("link");
+    try {
+      var u = new URL(link);
+      if (u.searchParams.get("url")) link = u.searchParams.get("url");
+    } catch(e) {}
     var source = txt("source");
     var desc = stripHTML(txt("description"));
     var pub = txt("pubDate");
@@ -302,12 +314,16 @@ function parseRss2Json(text, forcedCat){
   }).filter(function(n){ return n.title && n.url; });
 }
 function fetchFeed(query, forcedCat){
-  var rss = "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=zh-HK&gl=HK&ceid=HK:zh-Hant";
+  var plainQuery = query.replace(/\s*when:\S+/,"").replace(/[()]/g,"");
+  var bing = "https://www.bing.com/news/search?q=" + encodeURIComponent(plainQuery) + "&format=rss&cc=HK&setlang=zh-HK";
+  var google = "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=zh-HK&gl=HK&ceid=HK:zh-Hant";
   var strategies = [
-    {url:"https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss), parse:parseRss2Json},
-    {url:"https://api.allorigins.win/raw?url=" + encodeURIComponent(rss), parse:parseRSS},
-    {url:"https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(rss), parse:parseRSS},
-    {url:"https://corsproxy.io/?url=" + encodeURIComponent(rss), parse:parseRSS}
+    {url:"https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(bing), parse:parseRss2Json},
+    {url:"https://api.allorigins.win/raw?url=" + encodeURIComponent(bing), parse:parseRSS},
+    {url:"https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(bing), parse:parseRSS},
+    {url:"https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(google), parse:parseRss2Json},
+    {url:"https://api.allorigins.win/raw?url=" + encodeURIComponent(google), parse:parseRSS},
+    {url:"https://corsproxy.io/?url=" + encodeURIComponent(google), parse:parseRSS}
   ];
   var attempt = function(i){
     if (i >= strategies.length) return Promise.reject(new Error("all proxies failed"));

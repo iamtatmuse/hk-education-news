@@ -235,6 +235,11 @@ function fmtTime(d){
   try { return new Intl.DateTimeFormat("zh-HK",{timeZone:"Asia/Hong_Kong",hour:"2-digit",minute:"2-digit",hour12:false}).format(d); }
   catch(e){ return ""; }
 }
+function fmtDateTime(d){
+  try {
+    return new Intl.DateTimeFormat("zh-HK",{timeZone:"Asia/Hong_Kong",year:"numeric",month:"long",day:"numeric",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).format(d) + " HKT";
+  } catch(e){ return fmtDate(d) + " " + fmtTime(d) + " HKT"; }
+}
 function isSEN(text){
   for (var i=0;i<SEN_KEYWORDS.length;i++) if (text.indexOf(SEN_KEYWORDS[i]) !== -1) return true;
   return false;
@@ -324,6 +329,8 @@ function fetchLiveNews(){
   if (btn) { btn.disabled = true; btn.textContent = "↻ 更新中…"; }
   note.textContent = "正在連接新聞來源，即時更新中…";
   updated.textContent = "正在即時更新…";
+  document.getElementById("todayLine").textContent =
+    new Intl.DateTimeFormat("zh-HK",{timeZone:"Asia/Hong_Kong",year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(new Date());
   var senQuery = "香港 (特殊教育 OR 融合教育 OR SEN 學生 OR 特殊學校) when:14d";
   var genQuery = "香港 (教育局 OR 學校 OR 學生 OR 幼稚園 OR 大學) 教育 when:3d";
   Promise.allSettled([fetchFeed(senQuery,"sen"), fetchFeed(genQuery,null)])
@@ -348,16 +355,16 @@ function fetchLiveNews(){
       var now = new Date();
       document.getElementById("todayLine").textContent =
         new Intl.DateTimeFormat("zh-HK",{timeZone:"Asia/Hong_Kong",year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);
-      updated.textContent = "即時更新完成 " + fmtTime(now) + " HKT";
-      note.textContent = "已即時更新至 " + fmtTime(now) + " HKT，特殊教育新聞排最前。新聞來源聚合或會有數分鐘延遲，詳情以原文為準。";
+      updated.textContent = "自動抓取成功：" + fmtDateTime(now);
+      note.textContent = "已於 " + fmtDateTime(now) + " 成功自動抓取最新新聞，特殊教育新聞排最前。新聞來源聚合或會有數分鐘延遲，詳情以原文為準。";
     })
     .catch(function(){
       return fetchSyncedNews().then(function(data){
         NEWS = data.items;
         renderNews();
         var gen = data.generated_at ? new Date(data.generated_at) : new Date();
-        updated.textContent = "已更新至 " + fmtTime(gen) + " HKT";
-        note.textContent = "已載入最新同步新聞（" + fmtTime(gen) + " HKT 更新，每 15 分鐘自動同步），特殊教育新聞排最前。";
+        updated.textContent = "自動抓取成功：" + fmtDateTime(gen);
+        note.textContent = "已載入最新同步新聞，自動抓取成功時間：" + fmtDateTime(gen) + "（每 15 分鐘自動同步），特殊教育新聞排最前。";
       }).catch(function(){
         NEWS = FALLBACK_NEWS.slice();
         renderNews();

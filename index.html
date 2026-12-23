@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f4c4c">
+<link rel="icon" href="data:,">
+<title>香港教育新聞｜特殊教育優先</title>
+<style>
+:root{
+  --bg:#f4f6f5; --paper:#ffffff; --ink:#17201e; --muted:#5d6b67; --line:#dde5e1;
+  --teal:#0f4c4c; --teal-soft:#e3efec; --amber:#b45309; --amber-soft:#fdf0dd;
+  --accent:#0e7490; --shadow:0 8px 28px rgba(15,76,76,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#101615;--paper:#1a2220;--ink:#eef4f1;--muted:#a7b5b0;--line:#2c3834;--teal:#7fd1c0;--teal-soft:#17332e;--amber:#fbbf24;--amber-soft:#33270f;--accent:#67e8f9;--shadow:none}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:20px 18px 56px}
+.masthead{border-bottom:3px solid var(--teal);padding:14px 0 18px}
+.date-line{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;color:var(--muted);font-size:.9rem}
+h1{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin:10px 0 6px;letter-spacing:.02em}
+.lede{margin:0;color:var(--muted);max-width:42em}
+.lede strong{color:var(--amber)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{appearance:none;border:0;border-radius:999px;min-height:48px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
+.btn-download{background:var(--teal);color:#fff}
+@media (prefers-color-scheme:dark){.btn-download{background:#14532d;color:#ecfdf5}}
+.btn-ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.note{font-size:.88rem;color:var(--muted);margin:10px 2px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.7rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.9rem}
+.stat.sen b{color:var(--amber)}
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;min-height:44px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media (prefers-color-scheme:dark){.tab[aria-pressed="true"]{background:#14532d;color:#ecfdf5}}
+.search{width:100%;margin-top:10px;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);padding:11px 14px;font:inherit}
+section{margin-top:28px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sec-head h2{font-family:"Noto Serif TC","Songti TC",serif;font-size:1.55rem;margin:0}
+.sec-head p{margin:0;color:var(--muted);font-size:.92rem}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:800;vertical-align:middle}
+.badge-sen{background:var(--amber-soft);color:var(--amber)}
+.badge-gen{background:var(--teal-soft);color:var(--teal)}
+.list{display:grid;gap:12px;margin-top:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.card.featured{border:2px solid var(--amber);padding:22px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--muted);font-size:.88rem;margin-bottom:6px}
+.card h3{margin:0 0 8px;font-size:1.22rem;line-height:1.45}
+.card.featured h3{font-size:clamp(1.45rem,4vw,1.9rem);font-family:"Noto Serif TC","Songti TC",serif}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.card p{margin:0;color:var(--muted)}
+.read{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;font-weight:800;color:var(--accent);text-decoration:none}
+.read:hover{text-decoration:underline}
+.empty{display:none;background:var(--paper);border:1px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--muted);margin-top:14px}
+.howto{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:34px}
+.howto h2{margin:0 0 8px;font-size:1.25rem}
+.howto ol{margin:8px 0 0;padding-left:1.4em;color:var(--muted)}
+footer{margin-top:30px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:12px}.stat b{font-size:1.35rem}.card{padding:16px}}
+@media print{.toolbar,.actions,.howto{display:none}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <div class="date-line"><span>2026年12月23日（星期三）</span><span>資料截至 2026-12-23 08:42 HKT</span></div>
+    <h1>香港教育新聞</h1>
+    <p class="lede">綜合近日香港教育報道，按你的排序：<strong>特殊教育相關先行</strong>，其他教育新聞緊接其後。撳標題或「閱讀原文」可前往來源網站。</p>
+    <div class="actions">
+      <button class="btn btn-download" id="downloadBtn" type="button">⬇ 下載 HTML 檔</button>
+      <button class="btn btn-ghost" id="copyBtn" type="button">複製本期標題清單</button>
+    </div>
+    <p class="note" id="actionNote">下載的是 2026年12月23日本期快照的單一 HTML 檔，不會自行按日更新；儲存到 Android 手機後可用瀏覽器離線開啟閱讀，原文連結仍需上網。需要新一期時，回到 Muse 要求重新整理即可。</p>
+  </header>
+
+  <div class="stats" aria-label="本頁統計">
+    <div class="stat sen"><b id="senCount">6</b><span>特殊教育</span></div>
+    <div class="stat"><b id="genCount">6</b><span>其他教育</span></div>
+    <div class="stat"><b>12</b><span>合共報道</span></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs" role="group" aria-label="分類篩選">
+      <button class="tab" type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button class="tab" type="button" data-filter="sen" aria-pressed="false">特殊教育先行</button>
+      <button class="tab" type="button" data-filter="general" aria-pressed="false">其他教育</button>
+    </div>
+    <input class="search" id="searchInput" type="search" placeholder="搜尋關鍵字，例如：SEN、併校、實習費、港大…" aria-label="搜尋新聞">
+  </div>
+
+  <section id="senSection" aria-labelledby="senTitle">
+    <div class="sec-head"><h2 id="senTitle">特殊教育</h2><span class="badge badge-sen">優先排列</span><p>SEN、融合教育、學前康復與共融就業</p></div>
+    <div class="list" id="senList"></div>
+  </section>
+
+  <section id="generalSection" aria-labelledby="generalTitle">
+    <div class="sec-head"><h2 id="generalTitle">其他教育新聞</h2><span class="badge badge-gen">緊接其後</span><p>學校政策、升學、幼稚園與校園系統</p></div>
+    <div class="list" id="generalList"></div>
+  </section>
+
+  <div class="empty" id="emptyState">找不到符合的新聞，試下清除搜尋字或揀「全部」。</div>
+
+  <aside class="howto">
+    <h2>放到 Android 手機主畫面</h2>
+    <ol>
+      <li>先撳上方「下載 HTML 檔」，把檔案儲存到手機的「下載」資料夾。</li>
+      <li>用 Chrome 或手機瀏覽器開啟該 HTML 檔，即可離線閱讀本頁內容。</li>
+      <li>如想像 app 一樣放在主畫面：在 Muse 內長按「香港教育新聞」→ 揀「新增捷徑」或「新增小工具」，再按 Android 提示確認。</li>
+    </ol>
+  </aside>
+
+  <footer>
+    <p>本頁為 2026年12月23日的綜合快照，摘要根據各來源公開報道整理，詳情以原文為準。新聞會隨時間更新；如需最新一期，請回到 Muse 要求重新整理。</p>
+  </footer>
+</main>
+
+<script>
+var NEWS = [
+  {cat:"sen", featured:true, date:"2026-12-19", source:"on.cc 東網", title:"中小學 SEN 生破 7 萬人　教師資源受限陷困局", summary:"政府數據顯示，2025/26 學年公營普通中小學 SEN 學生突破 7.1 萬人，6 年間急增 26.7%。學者指出約 44.3 億元額外支援偏重課後服務，日常課堂教師仍受班額、備課時間與教學進度限制；有校長倡議評核彈性調適，讓 SEN 學生以其他方式替代考試。", url:"https://hk.on.cc/hk/bkn/cnt/news/20261219/bkn-20261219184539856-1219_00822_001.html?refer=hn2"},
+  {cat:"sen", date:"2026-12-22", source:"京海傳媒", title:"「樹」脈相連教育計劃走進逾 30 間學校　培訓專注力失調及過度活躍症人士任護樹大使", summary:"計劃培訓專注力失調及過度活躍症人士成為樹木保育大使，一年來走進全港逾 30 間中小學推行保育教育，並與 VTC 展亮技能發展中心及匡智屯門晨輝學校合作，讓 SEN 學員由參加者變成向別人傳授所學的導師。", url:"https://www.jinghaimedia.com/archives/73576"},
+  {cat:"sen", date:"2026-12-16", source:"香港傷健協會", title:"資訊科技助理員培訓及實習課程　助 SEN 青年踏出就業第一步", summary:"教大賽馬會特教青年學苑、香港電腦教育學會與香港傷健協會合辦課程，提供 10 節資訊科技培訓及 4 星期校園實習。過去兩屆 30 名學員中 23 人完成實習、4 人成功就業，成果分享會探討跨界協作創造共融就業機會。", url:"https://hkphab.org.hk/archives/15946"},
+  {cat:"sen", date:"2026-12-12", source:"明報", title:"AI 小老師零壓力陪伴　教大研發「愛心寶寶」助 SEN 學童語言與情緒發展", summary:"香港教育大學特殊需要與融合教育研究所研發 AI 互動機械人學習系統，支援廣東話、普通話及英文，內容參照小一至小六詞彙表，協助讀寫障礙、自閉症、專注力不足及過度活躍症學童重複操練，並已在多間主流及肢體傷殘學校試行。", url:"https://ol.mingpao.com/ldy/family/parentchild/20261212/1797007533920/ai%e5%b0%8f%e8%80%81%e5%b8%ab%e9%9b%b6%e5%a3%93%e5%8a%9b%e9%99%aa%e4%bc%b4-%e5%8c%96%e7%b9%81%e7%82%ba%e7%b0%a1-%e5%8a%a9%e6%8f%90%e5%8d%87%e8%aa%9e%e8%a8%80%e6%ad%a3%e5%90%91%e6%83%85%e7%b7%92"},
+  {cat:"sen", date:"2026-11-25", source:"香港政府新聞公報", title:"立法會六題：支援有特殊教育需要的學童　學前康復輪候時間縮短", summary:"勞工及福利局回覆指，特殊幼兒中心名額增至 2,670 個，平均輪候由 20.2 個月減至 15.9 個月；早期教育及訓練中心輪候由 5.4 個月減至 2.8 個月。校本支援模式第二階段已於 2026 年 9 月在 112 間幼稚園推行，計劃 2027 年 9 月擴展至所有相關幼稚園。", url:"https://www.info.gov.hk/gia/general/202611/25/P2026112500207.htm"},
+  {cat:"sen", date:"2026-11-03", source:"香港婦女中心協會", title:"融合教育家校合作調查：約三分一照顧者不清楚子女支援層級", summary:"「照顧照顧者平台」調查 243 份有效問卷，逾九成學童已完成 SEN 評估，61.3% 同時涉及兩類或以上 SEN。約 33.8% 照顧者未能清楚掌握子女所屬支援層級，42% 在入學初期未獲融合教育政策及支援資訊，平台建議加強資訊透明、專責人手與個別學習計劃。", url:"https://womencentre.org.hk/zh-hant/newsroom/focus/press_releases/"},
+
+  {cat:"general", date:"2026-12-22", source:"明報", title:"小學「匯流」合併　最多准設 7 班小一　每宗一筆過資助 200 萬元", summary:"教育局推出「匯流升級計劃」，接受津貼小學與直資小學合併，或官立小學之間合併；併校後至少 3 班、最多 7 班小一，可申請「一校兩舍」，每宗獲 200 萬元一筆過資助及上限 300 萬元配對基金。意向回條須於 2027 年 2 月 12 日或之前提交。", url:"https://news.mingpao.com/pns/%E6%B8%AF%E8%81%9E/article/20261222/s00002/1797876755757/%E5%B0%8F%E5%AD%B8%E3%80%8C%E5%8C%AF%E6%B5%81%E3%80%8D%E5%90%88%E4%BD%B5-%E6%9C%80%E5%A4%9A%E5%87%86%E8%A8%AD7%E7%8F%AD%E5%B0%8F%E4%B8%80-%E6%B4%A5%E6%A0%A1%E5%8F%AF%E4%BD%B5%E7%9B%B4%E8%B3%87-%E6%AF%8F%E5%AE%97%E4%B8%80%E7%AD%86%E9%81%8E%E8%B3%87%E5%8A%A9200%E8%90%AC%E5%85%83"},
+  {cat:"general", date:"2026-12-22", source:"明報", title:"醫衛局下學年起分階段停實習費資助　東華物理治療生每年須付 2 萬元", summary:"2027/28 學年起，物理治療、職業治療等課程率先結束臨床實習費豁免。東華學院新生每年須付 2 萬元實習費，4 年共 8 萬元，連同學費每年逾 10 萬元；已入讀學生不受影響。", url:"https://news.mingpao.com/pns/教育/article/20261222/s00011/1797874814062/醫衛局下學年起分階段停資助-東華物理治療生須付實習費-每年兩萬"},
+  {cat:"general", date:"2026-12-21", source:"香港01", title:"港大突增內地生網上入學試惹議　校方：申請人數遠超學額，擇優而錄", summary:"港大通知部分經國際考試渠道報考的內地申請人增設網上學術及語言評估，日期延至 12 月 26 或 27 日，涵蓋數學、英語能力及口語。校方指申請人數遠超學額且成績相近，故增設評估；教育界人士認為應盡早通知及加強解說。", url:"https://www.hk01.com/社會新聞/60424293/港大突增內地生網上入學試惹議-校方-申請人數遠超學額擇優而錄"},
+  {cat:"general", date:"2026-12-19", source:"香港01", title:"馬鞍山培真幼稚園本學年完結後停辦　家長自組義工團拍片宣傳救校", summary:"創校於 1993 年的香港神託會培真幼稚園現有 41 名學生，未達 50 人全額租金資助門檻，宣布 2026/27 學年完結後停辦。家長自組義工團拍片及派傳單爭取支援；教育局指沙田區幼稚園學額足夠，會向家長提供協助。", url:"https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60423681/%E9%A6%AC%E9%9E%8D%E5%B1%B1%E5%9F%B9%E7%9C%9F%E5%B9%BC%E7%A8%9A%E5%9C%92%E6%9C%AC%E5%AD%B8%E5%B9%B4%E5%AE%8C%E7%B5%90%E5%BE%8C%E5%81%9C%E8%BE%A6-%E5%AE%B6%E9%95%B7%E8%87%AA%E7%B5%84%E7%BE%A9%E5%B7%A5%E5%9C%98%E6%8B%8D%E7%89%87%E5%AE%A3%E5%82%B3%E6%95%91%E6%A0%A1"},
+  {cat:"general", date:"2026-12-16", source:"香港政府新聞網", title:"eClass 可望周五恢復服務　教育局運用雲端校管系統支援學校", summary:"教育局局長蔡若蓮表示，局方非常關注校園綜合平台 eClass 事件，供應商正努力修補並進行風險評估，如無其他問題可望周五恢復服務；期間教育局運用雲端校管系統支援學校處理校務。", url:"https://www.news.gov.hk/chi/2026/12/20261216/20261216_111325_199.html"},
+  {cat:"general", date:"2026-12-21", source:"教育局", title:"教育局公布匯流升級計劃詳情　強調「質素遠重於數量」，擇優而取", summary:"教育局副秘書長李碧茜撰文交代計劃：容許跨資助模式併校、靈活運用校舍、保留津貼餘款及 3 年過渡期穩定師資。首階段開放予公帑資助小學，中學階段將適時公布；審批會精挑細選具持續發展潛力的計劃。", url:"https://www.edb.gov.hk/sc/about-edb/press/insiderperspective/insiderperspective20261221.html"}
+];
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function cardHTML(item){
+  var badge = item.cat==="sen" ? '<span class="badge badge-sen">特殊教育</span>' : '<span class="badge badge-gen">其他教育</span>';
+  return '<article class="card'+(item.featured?" featured":"")+'" data-cat="'+item.cat+'" data-text="'+esc((item.title+" "+item.summary+" "+item.source).toLowerCase())+'">'
+    + '<div class="meta">'+badge+'<span>'+esc(item.date)+'</span><span>'+esc(item.source)+'</span></div>'
+    + '<h3><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.title)+'</a></h3>'
+    + '<p>'+esc(item.summary)+'</p>'
+    + '<a class="read" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">閱讀原文 →</a></article>';
+}
+document.getElementById("senList").innerHTML = NEWS.filter(function(n){return n.cat==="sen";}).map(cardHTML).join("");
+document.getElementById("generalList").innerHTML = NEWS.filter(function(n){return n.cat==="general";}).map(cardHTML).join("");
+
+var currentFilter = "all";
+function applyFilter(){
+  var q = document.getElementById("searchInput").value.trim().toLowerCase();
+  var visibleSen = 0, visibleGen = 0;
+  var cards = document.querySelectorAll(".card");
+  for (var i=0;i<cards.length;i++){
+    var c = cards[i];
+    var show = (currentFilter==="all" || c.getAttribute("data-cat")===currentFilter)
+      && (!q || c.getAttribute("data-text").indexOf(q) !== -1);
+    c.style.display = show ? "" : "none";
+    if (show && c.getAttribute("data-cat")==="sen") visibleSen++;
+    if (show && c.getAttribute("data-cat")==="general") visibleGen++;
+  }
+  document.getElementById("senSection").style.display = visibleSen ? "" : "none";
+  document.getElementById("generalSection").style.display = visibleGen ? "" : "none";
+  document.getElementById("emptyState").style.display = (visibleSen+visibleGen) ? "none" : "block";
+}
+var tabs = document.querySelectorAll(".tab");
+for (var t=0;t<tabs.length;t++){
+  tabs[t].addEventListener("click", function(){
+    currentFilter = this.getAttribute("data-filter");
+    for (var j=0;j<tabs.length;j++) tabs[j].setAttribute("aria-pressed", tabs[j]===this ? "true" : "false");
+    applyFilter();
+  });
+}
+document.getElementById("searchInput").addEventListener("input", applyFilter);
+
+document.getElementById("downloadBtn").addEventListener("click", function(){
+  var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  var blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "香港教育新聞-2026-12-23.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  document.getElementById("actionNote").textContent = "已開始下載「香港教育新聞-2026-12-23.html」。儲存後可用手機瀏覽器開啟，離線閱讀本頁內容。";
+});
+
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var lines = ["香港教育新聞（2026年12月23日）", "", "【特殊教育先行】"];
+  NEWS.filter(function(n){return n.cat==="sen";}).forEach(function(n,i){ lines.push((i+1)+". "+n.title+"（"+n.source+" "+n.date+"）\n"+n.url); });
+  lines.push("", "【其他教育新聞】");
+  NEWS.filter(function(n){return n.cat==="general";}).forEach(function(n,i){ lines.push((i+1)+". "+n.title+"（"+n.source+" "+n.date+"）\n"+n.url); });
+  var text = lines.join("\n");
+  var note = document.getElementById("actionNote");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ note.textContent = "已複製本期標題清單，可貼上到訊息或備忘錄。"; },
+      function(){ note.textContent = "複製失敗，請改用下載 HTML 檔保存。"; });
+  } else {
+    note.textContent = "此瀏覽器不支援一鍵複製，請改用下載 HTML 檔保存。";
+  }
+});
+</script>
+</body>
+</html>

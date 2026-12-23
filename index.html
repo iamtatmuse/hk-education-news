@@ -145,12 +145,21 @@ var FALLBACK_NEWS = [
 
 var NEWS = FALLBACK_NEWS.slice();
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function displaySummary(item){
+  var text = String(item.summary || "").replace(/\s+/g," ").trim();
+  if (item.source && text.slice(-item.source.length) === item.source) text = text.slice(0,-item.source.length).trim();
+  if (item.title && text.indexOf(item.title) === 0) text = text.slice(item.title.length).replace(/^[\s\-｜|:：]+/,"").trim();
+  if (!text || text === item.title || text.length < 12) text = "摘要暫缺，來源：" + (item.source || "新聞來源") + "。撳標題閱讀原文，了解詳情。";
+  if (text.length > 150) text = text.slice(0,149).trim() + "…";
+  return text;
+}
 function cardHTML(item){
   var badge = item.cat==="sen" ? '<span class="badge badge-sen">特殊教育</span>' : '<span class="badge badge-gen">其他教育</span>';
-  return '<article class="card'+(item.featured?" featured":"")+'" data-cat="'+item.cat+'" data-text="'+esc((item.title+" "+item.summary+" "+item.source).toLowerCase())+'">'
+  var summary = displaySummary(item);
+  return '<article class="card'+(item.featured?" featured":"")+'" data-cat="'+item.cat+'" data-text="'+esc((item.title+" "+summary+" "+item.source).toLowerCase())+'">'
     + '<div class="meta">'+badge+'<span>'+esc(item.date)+'</span><span>'+esc(item.source)+'</span></div>'
     + '<h3><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">'+esc(item.title)+'</a></h3>'
-    + '<p>'+esc(item.summary)+'</p>'
+    + '<p><strong>摘要：</strong>'+esc(summary)+'</p>'
     + '<a class="read" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">閱讀原文 →</a></article>';
 }
 function renderNews(){
@@ -258,7 +267,7 @@ function parseRSS(xmlText, forcedCat){
     var dateObj = pub ? new Date(pub) : new Date();
     if (!title || !link) return;
     if (source && title.slice(-(source.length+3)) === " - " + source) title = title.slice(0, -(source.length+3)).trim();
-    if (desc.length > 240) desc = desc.slice(0,240).trim() + "…";
+    if (desc.length > 150) desc = desc.slice(0,149).trim() + "…";
     if (!desc || desc === title) desc = "撳標題前往來源網站閱讀全文。";
     var cat = forcedCat || (isSEN(title+" "+desc) ? "sen" : "general");
     out.push({cat:cat, date:fmtDate(dateObj), time:dateObj.getTime(), source:source||"新聞來源", title:title, summary:desc, url:link});
@@ -285,7 +294,7 @@ function parseRss2Json(text, forcedCat){
       var m = title.match(/^(.*) - ([^-]{2,30})$/);
       if (m) { title = m[1].trim(); source = m[2].trim(); }
     }
-    if (desc.length > 240) desc = desc.slice(0,240).trim() + "…";
+    if (desc.length > 150) desc = desc.slice(0,149).trim() + "…";
     if (!desc || desc === title) desc = "撳標題前往來源網站閱讀全文。";
     return {cat: forcedCat || (isSEN(title+" "+desc) ? "sen" : "general"),
       date: fmtDate(dateObj), time: dateObj.getTime(), source: source || "新聞來源",
@@ -333,10 +342,22 @@ function fetchLiveNews(){
     new Intl.DateTimeFormat("zh-HK",{timeZone:"Asia/Hong_Kong",year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(new Date());
   var senQuery = "香港 (特殊教育 OR 融合教育 OR SEN 學生 OR 特殊學校) when:14d";
   var genQuery = "香港 (教育局 OR 學校 OR 學生 OR 幼稚園 OR 大學) 教育 when:3d";
-  Promise.allSettled([fetchFeed(senQuery,"sen"), fetchFeed(genQuery,null)])
+  Promise.allSettled([fetchFeed(senQuery,"sen"), fetchFeed(genQuery,null), fetchSyncedNews()])
     .then(function(results){
       var all = [];
-      results.forEach(function(r){ if (r.status === "fulfilled") all = all.concat(r.value); });
+      [results[0], results[1]].forEach(function(r){ if (r.status === "fulfilled") all = all.concat(r.value); });
+      var syncedSummaries = {};
+      if (results[2].status === "fulfilled") {
+        results[2].value.items.forEach(function(n){
+          var s = displaySummary(n);
+          if (s.indexOf("摘要暫缺") !== 0) syncedSummaries[n.title.replace(/\s+/g,"").toLowerCase()] = s;
+        });
+      }
+      all.forEach(function(n){
+        var key = n.title.replace(/\s+/g,"").toLowerCase();
+        if (syncedSummaries[key]) n.summary = syncedSummaries[key];
+        else n.summary = displaySummary(n);
+      });
       if (all.length < 3) throw new Error("not enough live items");
       var seen = {}, deduped = [];
       all.sort(function(a,b){ return b.time - a.time; });

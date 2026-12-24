@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T16:59:50+08:00",
+  "generated_at": "2026-12-24T17:45:52+08:00",
   "items": [
     {
       "cat": "sen",
@@ -185,6 +185,15 @@
     {
       "cat": "general",
       "date": "2026-12-24",
+      "time": 1798051272000,
+      "source": "澳門會展經濟報",
+      "title": "【全年推廣】旅遊局深耕香港“研學遊”市場",
+      "summary": "摘要暫缺，來源：澳門會展經濟報。撳標題閱讀原文，了解詳情。",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFByUGY3NXNYVUJmQmJlaVVkN2ZNX0pCYUVUX2FGT1VqNS1fakRFejBjNXpjR2Mtb2VoVWRlZGswU2hUX1pERGZHc2pTUklGNVoxVTc5SGVIRmUxbnBsVlE?oc=5"
+    },
+    {
+      "cat": "general",
+      "date": "2026-12-24",
       "time": 1798046098000,
       "source": "澳門會展經濟報",
       "title": "澳城大辦首屆具身科學與健康國際研討會",
@@ -208,15 +217,6 @@
       "title": "教育局數字教育藍圖落地 公帑資助中小學獲發 50 萬元推 AI 教學",
       "summary": "摘要暫缺，來源：流動日報。撳標題閱讀原文，了解詳情。",
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPT1NPZXNoRXgzbDZlek1ZTERTZTlxTmk2SHRUcU9rOVZFR0RyRVo4WmdNQTZJVzB5Y29OMWFacFRFdW5qZzVYWndraHNFbDZ6MGRPcWR1MEdDSGk0V1dVakxrRkhfQndzcXZxd3FRR2h3VXBTYXVuY2FLb1VRMVNDMVBkSQ?oc=5"
-    },
-    {
-      "cat": "general",
-      "date": "2026-12-23",
-      "time": 1798027758000,
-      "source": "香港文匯報",
-      "title": "蔡若蓮：黎家盈的成長和奮鬥歷程對香港學生有很大啟發- 香港",
-      "summary": "摘要暫缺，來源：香港文匯報。撳標題閱讀原文，了解詳情。",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1uWk1TYjhvUDUzUm5VUjhjaEpXQ1pVSkRXQnNSNG1GaG80M1FrTkVDZE96TzBtZzhCQldiVVpRVjdKcTlqVWVEQzYxVU4xRllhUGxzMlhQOUxFSGRjU19UejltY0pCZE0tYWRkdDdDRnNaajhITlVv?oc=5"
     }
   ]
 }

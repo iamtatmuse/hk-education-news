@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T14:00:32+08:00",
+  "generated_at": "2026-12-26T14:58:29+08:00",
   "items": [
     {
       "cat": "sen",
@@ -140,6 +140,15 @@
     {
       "cat": "general",
       "date": "2026-12-25",
+      "time": 1798195722000,
+      "source": "大公文匯網",
+      "title": "助北大育人弘文啟智 楊勳獲「北京大學傑出教育貢獻獎」",
+      "summary": "摘要暫缺，來源：大公文匯網。撳標題閱讀原文，了解詳情。",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5oRkstYUszQ09Za1pPX2VaS0hwMFZpRTgwV0I0ZzBkLTh5VmxGQ2duVDBsQmN3UUI4NEZqR2Y0NExMVUZrcmFFSWFnSlhGbWpMeC0yRkdkUjlSam1lcGpEbnNuYUVQNzU3MjZXNTRpbE0?oc=5"
+    },
+    {
+      "cat": "general",
+      "date": "2026-12-25",
       "time": 1798178400000,
       "source": "商業電台",
       "title": "【現在重溫】陳志雲 X 港大醫學院助理院長（教學創新）/ 臨床醫學學院內科學系臨床副教授劉巨基教授訪談｜香港大學李嘉誠醫學院140周年｜《現在過去未來》",
@@ -208,15 +217,6 @@
       "title": "香港教育局明年推教學專屬大語言模型 科學科助理已試行",
       "summary": "摘要暫缺，來源：TechRitual。撳標題閱讀原文，了解詳情。",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBJXzVqZEJ6eUNJNFp1cEpLUm9RaGFfblFXdGh6Qk9HZjY5d0JkV3lZWjJiOWtuVFpwTGpXSkxYdm9Ub2sxZ3VoNFY5SVJPRUFEaDF4T1JEMUJveGtfU3ljTQ?oc=5"
-    },
-    {
-      "cat": "general",
-      "date": "2026-12-24",
-      "time": 1798104022000,
-      "source": "中國評論新聞",
-      "title": "AI致青年入行難？李家駒籲對症下藥助就業",
-      "summary": "摘要暫缺，來源：中國評論新聞。撳標題閱讀原文，了解詳情。",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1vMTNFS0JsZlZ3dGtuUV82MGg3clNRcDVmcVJkS3RPXzhTZ0ZNZ2JKekJjZFhkeUI4NWJUeXdhUVJSTVhGQVFkUVFWbnozXzY0NER6ZVh4a1lCdG5vWTl6VEh3?oc=5"
     }
   ]
 }

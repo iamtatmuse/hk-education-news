@@ -1,16 +1,6 @@
 {
-  "generated_at": "2026-12-27T13:12:26+08:00",
+  "generated_at": "2026-12-27T13:50:06+08:00",
   "items": [
-    {
-      "cat": "sen",
-      "date": "2026-12-24",
-      "time": 1798090740000,
-      "source": "香港01",
-      "title": "應科大系列｜都大林群聲：應科教育非職訓 兼具理論實踐共通能力",
-      "summary": "香港都會大學於2024年獲政府指定為應科大，成為本港首間應科大。都大校長林群聲接受「01教育」專訪時強調，應科大並非職業培訓學校，而是結合專業技能的大學教育，學生掌握專業知識及實務經驗，亦具備分析能力、邏輯思維、創意及溝通技巧，以應付AI人工智能世代下不斷轉變的職場，形容應科大學生手握一項專業技能…",
-      "url": "https://www.hk01.com/article/60419688/%E6%87%89%E7%A7%91%E5%A4%A7%E7%B3%BB%E5%88%97-%E9%83%BD%E5%A4%A7%E6%9E%97%E7%BE%A4%E8%81%B2-%E6%87%89%E7%A7%91%E6%95%99%E8%82%B2%E9%9D%9E%E8%81%B7%E8%A8%93-%E5%85%BC%E5%85%B7%E7%90%86%E8%AB%96%E5%AF%A6%E8%B8%90%E5%85%B1%E9%80%9A%E8%83%BD%E5%8A%9B",
-      "featured": true
-    },
     {
       "cat": "sen",
       "date": "2026-12-19",
@@ -18,7 +8,8 @@
       "source": "on.cc東網",
       "title": "中小學SEN生破7萬人 教師資源受限陷困局",
       "summary": "政府數據顯示，2025/26學年就讀公營普通中小學的特殊教育需要（SEN）學生突破7.1萬人，6年間急增26.7%。有學者批評，政府新年度約44.3億元額外SEN支援偏重課後服務，日常課堂教師仍受教學進度及資源限制所困。有精神科醫生指，SEN學童受大腦發展所限，若制度與家長一味追逐「消滅問題」，恐…",
-      "url": "https://hk.on.cc/hk/bkn/cnt/news/20261219/bkn-20261219184539856-1219_00822_001.html"
+      "url": "https://hk.on.cc/hk/bkn/cnt/news/20261219/bkn-20261219184539856-1219_00822_001.html",
+      "featured": true
     },
     {
       "cat": "general",
@@ -27,7 +18,7 @@
       "source": "堅料網",
       "title": "陳茂波稱今年香港經濟表現勝預期 屬中央支持與各界努力成果",
       "summary": "摘要暫缺，來源：堅料網。撳標題閱讀原文，了解詳情。",
-      "url": "https://news.google.com/rss/articles/CBMimwRBVV95cUxNMXVXOXhsT0VENkt6UVhobVNZU3o2MTBOUFdzSDFfMkJkcVZqNm9BZ2p5bnd5R3dMTmtGa21sd1VBMHFtZWRnTjhuejh5MjBLVFpXQ0ZiOG5XLVItT2hCOVhlaFRkTE1pcUo2OVpXMmVlTUQ5NU9Ua1BYREw5T0ZIdldFMTdWSm5MU3ZpbUc3bDh6bmVqVDFmSzJCY1lkeXNfck8yV1ZWRHhmZTdhVG1lemF3bjVFOVJ3MlRJbXBDTFVxSW9SWi1TVkFkVlJpSE5LVm5vdFFVcjk2ZE9UX0tzVFpmcV9kMTRJNzQtN0VldFd1ZndsUlpDLVVsYVBBeldFSEFqZXY3dkcyeEk0ajVlZ1A1V2NRSGNKZnFjQ1lUQ3g0a0FLRTJKQkRVd1lGcE5mZmJqTU5VNGhNaG5xZC0zWU5jWWR4cEdYSWQ5eURLUTZWUGROMnN3TE5fVmVCRmxFQ1I4cUUzdmJUQ0RaT29uYTdMU2xuOHlycm1WRHhDU245ZWNoM3BwbV93M25VSVpIYjdBTWN1SE5sQnROM0YxOXp2c3pLb1N4TjFheFBYempmcW5VdndIYnhSSlJQbzFFVTl4OGk0MDQtTzhLTGZMbGhRaXRMTkdsZUFDUS1oSlVOdzR2eC01RUtDZXF2TUhXUVVacW9Tem1ZeFQ3VzNyQnZ4VGFZaEpTX3VXWmpJYXdjZmZxVWRiODdhNA?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMilgNBVV95cUxPYmxhVi1Ia2pYTTZUNkFpSUZhTkJsNGh0WFdnd1NxUmJ1aTB5X19oWDUzU2dMM2ZFYi1nR0lyTVl4Sk9Vd1UwVmN6SmktQUxucWZlU3lUdjM2T2lXWHpYQThoYm1mOFExN1F4TkNJM3k0bUlMUWd1alNjNkF0b0ZaZnJicXRpRFpoU2U5VmtIZGJCemg0NThQdzNzRnFsLXZiSmotaVh3SHlidnNCQzN5UXFTa2ZEYzlnYk41YnIzUUs4eEQ1YXdDOGhzSThqTlN6UTRxVVQ4RUlLb2t4VlNaRHY1MWJHcDFMWE1kMk5ZMFI5eGphenpqbXFsUXFEV1dRdE0yX0ZpdHRjTTYtYXVOaVRQcXludlJOR0tIc1FkMmh0QlZ4MEVsQ2ZDTDJnY0xoTUtBdmNNNm1rQVJPOHEyZ3pCamJBUmtaUkc1eGMyQ3l0S1loYXU0UEZtNlE1Sklxc2J5c3YyTkN4ZHJiUlh6Um45Y2psV1FOS1ZPalRMU0FhU0RzbklzZWhvUlp5cUVicGhVOHBB?oc=5"
     },
     {
       "cat": "general",

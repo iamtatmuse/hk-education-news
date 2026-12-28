@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T05:27:29+08:00",
+  "generated_at": "2026-12-29T06:03:56+08:00",
   "items": [
     {
       "cat": "sen",
@@ -130,21 +130,30 @@
     },
     {
       "cat": "general",
+      "date": "2026-12-29",
+      "time": 1798489664000,
+      "source": "大公文匯網",
+      "title": "新聞追蹤/應對「黑中介」 港高校擬到內地及海外巡迴招生 教育局︰不存在內部推薦保證取錄途徑",
+      "summary": "摘要暫缺，來源：大公文匯網。撳標題閱讀原文，了解詳情。",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9ac05IbUdFLWt1bWVXV0dZSHZONkxXV1VQQWpCeWYzM3daTlFDdnFuVHJwYUo3NzRUOEQ5bEtJQVVfdTh0djhWXzBZLVk3SHBxSDNOMXBBbVUwSXFyeWZPazBKZzdCOFpGZjlPdGtGMFN6V1R4?oc=5"
+    },
+    {
+      "cat": "general",
+      "date": "2026-12-28",
+      "time": 1798471898000,
+      "source": "澳門會展經濟報",
+      "title": "旅大學者榮獲國家教育部 “第十屆高等學校科學研究優秀成果獎（人文社會科學）” 青年成果獎",
+      "summary": "摘要暫缺，來源：澳門會展經濟報。撳標題閱讀原文，了解詳情。",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1Mcy0yVGcxbjNXNUhuSnJTMmxJUTc1dnBfeWtodzl5X19XSXRld3N1MlZWb3VIMWFYVE5TbmMtdkdCUndmVm9SVzlmVUJIU3NXWmFiSGxuUl9Za21KTnc?oc=5"
+    },
+    {
+      "cat": "general",
       "date": "2026-12-28",
       "time": 1798459016000,
       "source": "大公文匯網",
       "title": "潮起東方·浙港文化產業對接活動在香港舉行- 香港",
       "summary": "摘要暫缺，來源：大公文匯網。撳標題閱讀原文，了解詳情。",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8xS01NZ0VRUVN3RDFPc0N2ZTYtUUJBTktMNzBlb3o2X2ltNF93dDdmSlFLbF9QZXhlTTV0a2JEbUNfVTVEMzhvdzJaMjVmdjE0SHFWaWNJbTdnZ1lrWkRDVXlGRzBEWW1qNENrX2Vzblc?oc=5"
-    },
-    {
-      "cat": "general",
-      "date": "2026-12-28",
-      "time": 1798456317000,
-      "source": "Investing.com 香港 - 股市報價& 財經新聞",
-      "title": "網龍(00777)協辦第五屆“曉日春暉”環境教育徵文暨首屆環境教育 AI 視頻創作大賽 以教育科技踐行企業社會責任",
-      "summary": "摘要暫缺，來源：Investing.com 香港 - 股市報價& 財經新聞。撳標題閱讀原文，了解詳情。",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE90VmVDd3k2N1hXbWhReFh5ajJxTzlnZ0RQMmh0WG8tazBGRkZTTXBKRXZoUG9tOWZWWXgwZ3pKVXZEd3ppRnFjZ3ZodjNoNFljdHhMR2ZtMWxpTGVTQUVVN2tFSE5tcHlDTFVoLWphZXc?oc=5"
     },
     {
       "cat": "general",
@@ -158,11 +167,11 @@
     {
       "cat": "general",
       "date": "2026-12-28",
-      "time": 1798454833000,
-      "source": "- IT PRO Magazine",
-      "title": "私隱專員公署及香港國際數據私隱學院與VTC合作 培育數據安全及AI治理人才",
-      "summary": "摘要暫缺，來源：- IT PRO Magazine。撳標題閱讀原文，了解詳情。",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1jUTVoaHZUZm9xZzVWRld4R3hjUjRZcmhhdXNVa183ODQ1dzRkMGNJbTVOQkU2R3Jjd21tVng3Z05TcUtxTlIxWHU5Q0lJMXYtc29N?oc=5"
+      "time": 1798453983000,
+      "source": "Longbridge",
+      "title": "網龍協辦第五屆 “曉日春暉” 環境教育徵文暨首屆環境教育 AI 視頻創作大賽 以教育科技踐行企業社會責任",
+      "summary": "摘要暫缺，來源：Longbridge。撳標題閱讀原文，了解詳情。",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1icG1BNG1KYl82Tnh5d2dReXFhUGtrZG5kdXI0OFhUMms0Q2k3eEtuUmlKTF9ueUFWNG5PV2RncFJkbW1MQ3FXVERKRm8tMmg0cVBuRm9R?oc=5"
     },
     {
       "cat": "general",
@@ -208,15 +217,6 @@
       "title": "林曉輝：從“天宮”到北都，香港助力建設航天強國",
       "summary": "摘要暫缺，來源：www.hkcna.hk。撳標題閱讀原文，了解詳情。",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9icksxSjZTbUotX3JYMnFTZklwMlFvWnMtN3JJZEZJcTBfekNjTlZuZE9Ga1JiS1N3QW96UVBETVFFZktVWDdaZmpzVWtZNkVEa2NGY1FxNU56bURqcjVnckZkQ2Vsai0xcmFVTk9Caw?oc=5"
-    },
-    {
-      "cat": "general",
-      "date": "2026-12-28",
-      "time": 1798439160000,
-      "source": "LOOOP MEDIA LIMITED",
-      "title": "【獨家文章】國安是安心生活的根基善意呼籲往往過於理想化- 港人博評- 港人講地",
-      "summary": "摘要暫缺，來源：LOOOP MEDIA LIMITED。撳標題閱讀原文，了解詳情。",
-      "url": "https://news.google.com/rss/articles/CBMipwNBVV95cUxPVHlEdWt0djBOa0xSMm5PWkJ0S1dkOHVqQmNWanBuNEh4eVVJanZ5U1czV0lZeEc2RmhmbmFkbGVQVVF0ZTRNeFMtR2RwYkJFQzhEWktvdUVKeXBZRXVxVUxVeUVzTmpsTkg0b3hIZkxvY0lqVlNqNy1GTTFMS0Q4c0tBOThsUmh4R3JOeHVubzh1MElZbjhrR1E3V2l3MlFRa3NWdnJwSEE2andMQkFYTVlkdnFJRjdEeTg5RnMzeFdaUE4zZXQ2Yzl0X2ktblNMajc2a19XSmdfNkw4YXRNSGstVUI5TEY1Sm82NklmMzUtYXlnVnJhbjcya0JHeGZTeFFXQ05aRDdqOTlvWDdQelA4QWI3bEZwbThZTjZwVEZXdl9jNnpnRUFQU0s3cVFqNWU5alJmNzVXQnRqWkZqLVNEcnpoUEhvZnRKdldXaE1TMktjd25sWXJTbmh6Y1N1Ump0UGpZRFZuZ3lOUkU3LW5mWXlvclpRVXFmc0hOSzBQOTQ1cVM4NGotZ0NoR2pueUh4WlJiTVFPQU1nbzVDYWRmUzhQeWM?oc=5"
     }
   ]
 }

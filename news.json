@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:06:43+08:00",
+  "generated_at": "2026-12-30T05:46:19+08:00",
   "items": [
     {
       "cat": "sen",
@@ -140,6 +140,15 @@
     {
       "cat": "general",
       "date": "2026-12-30",
+      "time": 1798576217000,
+      "source": "今日大公",
+      "title": "全速發展/匯聚各界力量全力發揮大學城潛能- 港聞- 今日大公",
+      "summary": "摘要暫缺，來源：今日大公。撳標題閱讀原文，了解詳情。",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBCU1ctU0o3V0xOVUJKZzZpVWpKdGJqd09vMlNHQ1dKUURlZmtaUXkwR3ZqMDdwRGtUTWo4WTJHQjFFalQ4YVE3N21qb2pnWXJuVFF3SzdJSk5QZFZoaXFEbVdpZXhHSnB6dmZQSzJSdXozcHZPV28zNENTc1E?oc=5"
+    },
+    {
+      "cat": "general",
+      "date": "2026-12-30",
       "time": 1798575496000,
       "source": "香港文匯報",
       "title": "以北都大學城為支點主導創建世界灣區高等教育聯盟- 評論",
@@ -208,15 +217,6 @@
       "title": "香港青少年愛國主義教育基金會學生參訪團赴北京開展參觀學習",
       "summary": "摘要暫缺，來源：紫荊網。撳標題閱讀原文，了解詳情。",
       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPM3diMkp4MzFHVlRicF96Y25yakVZQjdEb3RFZkVsX3hnUm5pcDJHRERnVEhGQzlTR1U2QWNtZkVSODE0QkNBekhCV2FWajVSNDByMWRzNU45WjBDYzROMW9uZkJHaXJYcHZla3NEa0x5T2p5OWNLV2h2N2psYmJZMnloZEl1alpoYklyb3lvOXg?oc=5"
-    },
-    {
-      "cat": "general",
-      "date": "2026-12-29",
-      "time": 1798540748000,
-      "source": "unwire",
-      "title": "2026 香港資料外洩時間線：73 宗事件、逾 694 萬人次受影響",
-      "summary": "摘要暫缺，來源：unwire。撳標題閱讀原文，了解詳情。",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE84WGptSlNRWlFfNHRCUnMyTTFRTlNNNTdUUF81S1g1Q0szcGwzMGtHbl9PX1V6MVFIREczVHdoc1draGlFMGEtaUVmWHJTNW8?oc=5"
     }
   ]
 }

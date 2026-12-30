@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:30:13+08:00",
+  "generated_at": "2026-12-30T09:38:25+08:00",
   "items": [
     {
       "cat": "sen",
@@ -10,6 +10,15 @@
       "summary": "摘要暫缺，來源：大公文匯網。撳標題閱讀原文，了解詳情。",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5SQjh1WDJBTnlUTWdrRlY5ZlAxZ0lpei1pYlVqYTdMVFJzM3gwSW1yZUN5ODVNems3Nk1YckwwbTZDcFdUMm1qNWlkVWFOVlJwX25wSHhfOE10LVd6VjFRMjRLMGNRWUhmQ2ppT1Z0Y3k?oc=5",
       "featured": true
+    },
+    {
+      "cat": "sen",
+      "date": "2026-12-29",
+      "time": 1798513532000,
+      "source": "etnet 經濟通",
+      "title": "打破照顧的困獸鬥，精神科醫生親授「是旦」拆局法",
+      "summary": "摘要暫缺，來源：etnet 經濟通。撳標題閱讀原文，了解詳情。",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9BV3lTNm96SzRmcHUtcGZ6UEZNeEpiMUYxVWJpeGtZVGdPM0tEd2l5WExRM044Z19taEtkdjQyVm16SW83ZGtFTUZfU0o1S2FiZm5VcnYzOUc?oc=5"
     },
     {
       "cat": "sen",
@@ -102,15 +111,6 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBTN3M5cy1EMG5xcmllLVBVZGRIajhOLVJUQzhZN3pnYW5BYzZaRl84cnJIMnNVZmFIQ2J6VzVZVnB5N1A5RDVQM05JS1hpS1dqWERmWS1ULXhMbDA?oc=5"
     },
     {
-      "cat": "sen",
-      "date": "2026-12-27",
-      "time": 1798362043000,
-      "source": "香港01",
-      "title": "支援非華語幼兒共融之路，香港漏掉了哪三塊拼圖？｜馮志豪",
-      "summary": "摘要暫缺，來源：香港01。撳標題閱讀原文，了解詳情。",
-      "url": "https://news.google.com/rss/articles/CBMigwNBVV95cUxPQ0Nta3F5ZHo5ejRMNXY3ZUg4YzNGeThZeTFCSTZmb3ozTVJmNWR5RG81aGRlTjVmNmFTUElZRlh5by01M2JkWGxBeWtsTFk4UEJra0dFSk1rN3drQlVVRFhhSEFDaUwzQmpKblZxUzhYaTUyLXRrcTFWZjRwZGdhNm1hc1NSZ0JLU2FOR3FQR0sxRHdIc0d5dko1UXZueW5aLWtTaGZCamhnZk5fRDNCRTRxdzNlY1FzUWY3M1FTUmh3amFpanlJLTZuMHlFNWdIaHp0MHBQOWp4SFp1NlNKa19Ta290NlFtV05Bd3dnRF9pS2thZS1BX2xHaHhNbXhhSV93TTRDa1E4VHNENGVLNUpoMjRrNngwVGJGQW5oVTVTSzl1aWNqM3dfelZhdEN5LUZJZW4zbE1EQlgxZFpubUlIQWdVYWJBSkNCSnZoNURNQ0RLcGlsUmg4LWJLTVNhX0ZwTnJQc011VGowMTlOSDVCVHZnQ29rQ3hHX2Q2YVFxcms?oc=5"
-    },
-    {
       "cat": "general",
       "date": "2026-12-30",
       "time": 1798577584000,
@@ -153,7 +153,7 @@
       "source": "香港經濟日報HKET",
       "title": "AI 大數據解碼基因密碼——香港大學護理學院徐詩鈴教授談個人化健康衰老管理",
       "summary": "摘要暫缺，來源：香港經濟日報HKET。撳標題閱讀原文，了解詳情。",
-      "url": "https://news.google.com/rss/articles/CBMi_gNBVV95cUxPRTI2R3kxNi01LVhkcUQ1NWt6OTc1V1ROV1NYQUhSNXp1a2JScFk5clNrYnhoUmF6cmhnTFo3T1ZqQU9OYzE4akVuRmJFUzd0U2hoRTJfLUk2YXVrbDRmdWtCdDNzY3RucDBHSWdYc1JsV2xkTU5qTnVVaU8xXzQyek9ucVJOVEkwOWVhNGtCR1Z0emxHcG5PODBCSWRNSHlWaHR3Z3lXWEo3c1QtNEpiOFNOdTNIWktuY1R3MkRCMFZYYW12aDhpQTRxZkZOOWJYbG56eTZSSHBZNmt5azhIQ2VHU2ZkU3lZNkZqQWNNWnB1azkwRHVrMk1ReERwdEF0b3RKSTdKTUl2MUxUSno5Q3dWMVJoLTMySXA2bzB0VjExak5hZTlXS3hVc0hySGRQWWQxLVRsYmZtcXREYW5lc09nbkRkTzdRZjZ5MVRtYWFFZEZZRnItWFFhYS02dWl6LVNLNFVZM2JCbnlkWDVYakZzWlhNTTI1bHJSejRKUHFOdlpLcnNnZDd3aGNCOUhwajh0MW1DeGhkTE1naEEyYkFWTHE2aDZOaGZfa3pucGJfcV9kTFAtUW9xanFWYVhWME0wTkRrUzhINmRWSHpqSkdvSFJGNHFkeGZ2QmNnVmFla0plbUdRcUNJQnlXYUxtdklMOHQ0eFd6dFMza3c?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMi8ANBVV95cUxPb0hBQlVlUTZGZHhPVWtDR0k2Ynk3ZlBuczlYRXZNTEN1T3RJcFQwb2tjWGdNTEhHRk84eE10RHZIY0xhdWM0TUJ0WlVfd28zOXhnZVJ0WGV2Y0xrRmpuTTUtSm02VFpLTmEtNmlnNHBXUWI1cFA4ci1PY0wtVEFERGdXUVc2RG9CX1BKaVVWTUQ4TXFHWnZtQkF3c0M4LXJ1UFpYVTBHRXdWQTNsMmZ4anpTcEpiNWVMU29GdWlTS3lUbTYtc00teVExUGxkYzIxYkJaSjRCbXI5VVpBckxGZXg4QnVmY1dtZXFpUHJaVGVxaTFkYldCSXgxS0ZjRkV0TlpiOW55TzFvSFhHM3BLQU1qY1RpSEpNTmVoV1kzTFloZnh1QjNVUHNGLWprZ1dMWG5QazI0WWtQRTFENElXQWlDYTVtNXRIdC1tQ2dnMzVNV1Nsd1p5ai04alVUXzl3X2gzdGlXRGlIc2pla2IyaXc5MmlpeVBPX0Nmd0hibXFhUmpPeUhtVExOVk9TeFJma3FIbnlMRE9ZQzg4Zk44Y3VoUXdxejBhaDVUZkp1ZXBwZktIQlFDdFV2dXdFUHByQ1RKYi1vNnlVNEc1T3Uyc01jbGd6bG03S3ZIcGpuTXhINU85R3dEUkpfVzVFN2Ix?oc=5"
     },
     {
       "cat": "general",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T08:26:18+08:00",
+  "generated_at": "2027-01-02T09:30:03+08:00",
   "items": [
     {
       "cat": "sen",
@@ -140,6 +140,15 @@
     {
       "cat": "general",
       "date": "2027-01-01",
+      "time": 1798794244000,
+      "source": "香港文匯報",
+      "title": "喜迎2027｜多所大學辦元旦升旗 慶新年迎回歸30",
+      "summary": "摘要暫缺，來源：香港文匯報。撳標題閱讀原文，了解詳情。",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9oZjlfUHljRTRPa3NWUnFKNnJLeXdUYndyc014TllIaTE0OFlHeENpekQxWTlnS2U2M241cWIxbVBweF9UMkZlaV9nbEhHSXUtR01IemxGRXBYR2hQZG9sekRmS1dtNjFrV3A1VmMyLW9Vb2NIanNZ?oc=5"
+    },
+    {
+      "cat": "general",
+      "date": "2027-01-01",
       "time": 1798793610000,
       "source": "紫荊網",
       "title": "【紫荊專稿】香港教育構建面向未來的人才版圖",
@@ -208,15 +217,6 @@
       "title": "洪水橋大學城收十份建議書 一文看清各院校發展大計",
       "summary": "摘要暫缺，來源：香港文匯報。撳標題閱讀原文，了解詳情。",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA1VnpINllnemFNdVBDWWphVTFtaVFvY2kzbm5YVnBjb0NCM1RxQldQWU9obklTMmZpNTUwMEJRODZhaVJDZmpKeTd5MmVtV2RXUEpDaWxnak1pTmxOZVlfcHEwYlFYMENlYWNSaFNZU3RjYVJIVlNF?oc=5"
-    },
-    {
-      "cat": "general",
-      "date": "2026-12-31",
-      "time": 1798721280000,
-      "source": "www.hkcna.hk",
-      "title": "香港高校積極申請入駐北都 看好大學城發展前景",
-      "summary": "摘要暫缺，來源：www.hkcna.hk。撳標題閱讀原文，了解詳情。",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5aWXE4UzYxVkNwdXFOTXl0YWRVeklEVlpDYkZJX3lLb1g2Z3lxOFdfaFM3Z3lOZ01sNlFoWU9qTFVuVTV0MFhxZzhUdXduVHhSd3BoNXdSLWVQZzJ0WWxXbGo3aFRrdzFqQXVmSVFrYw?oc=5"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T19:19:08+08:00",
+  "generated_at": "2027-01-02T19:54:50+08:00",
   "items": [
     {
       "cat": "sen",
@@ -148,6 +148,15 @@
     },
     {
       "cat": "general",
+      "date": "2027-01-02",
+      "time": 1798820880000,
+      "source": "香港經濟日報HKET",
+      "title": "香港樓市變局|香港經濟日報",
+      "summary": "摘要暫缺，來源：香港經濟日報HKET。撳標題閱讀原文，了解詳情。",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQejZSdHpwSThKdm1XMlJBd2VLeFhMQ0h2emE0c0dQTGxlR1M1MzZOeFRjUERRVVlKeUxXQzluX1FaNnNVb2RxWnRBNDFHQnozbUNqQi1ZX2pwNGdmeDh2VWtndHVLX2pidk5ocTBrT1pDNk5xQ0hLcXlvNF9pSzRtYTdSU1owc1p2dm4zcFNkZXRqb2NiQU8xcTFB?oc=5"
+    },
+    {
+      "cat": "general",
       "date": "2027-01-01",
       "time": 1798797616000,
       "source": "大公文匯網",
@@ -208,15 +217,6 @@
       "title": "港教育聚焦四領域促進產學研深度融合- 財經",
       "summary": "摘要暫缺，來源：香港文匯報。撳標題閱讀原文，了解詳情。",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB5NnRQdzFBQU9ETFhXWlptdjhnclhwbm1sQVEyc3ZQb3pNMGYzUUlfMlI3NkNFZkhjdWxyZUJvbUdDdjlyMXZFZkQyQnFPbU9DVlhUTmstX2NvUW4zQ2tzWnRCUi1Denl5eTZObXRzWDlnQkwxTzRz?oc=5"
-    },
-    {
-      "cat": "general",
-      "date": "2027-01-01",
-      "time": 1798748482000,
-      "source": "大公文匯網",
-      "title": "蔡若蓮回顧去年教育工作成果 「在多個關鍵領域均取得長足進步」",
-      "summary": "摘要暫缺，來源：大公文匯網。撳標題閱讀原文，了解詳情。",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5DUGs0V0xhMXFjRmtmOXZQejhaM3pMS2xxeXMybDBTcFRISkxXMzRqRThORGVLOW9PN1dhZ1NwZUtKdWxfdXZ2OWt2VGYyUWVRajR4WTBObGM2UXpmSDRocHlwdWRVczlBR29hMHpYTFVOd0I5?oc=5"
     }
   ]
 }
